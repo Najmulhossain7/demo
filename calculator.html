@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f0f0f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .calculator {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 350px;
+    width: 90%;
+  }
+
+  #display {
+    width: 100%;
+    height: 60px;
+    font-size: 28px;
+    text-align: right;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  button {
+    padding: 20px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #f2f2f2;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background-color: #ddd;
+  }
+
+  .operator {
+    background-color: #ff9500;
+    color: #fff;
+  }
+
+  .operator:hover {
+    background-color: #e08900;
+  }
+
+  .equals {
+    background-color: #007aff;
+    color: #fff;
+    grid-column: span 1;
+  }
+
+  .equals:hover {
+    background-color: #005ecb;
+  }
+
+  .clear {
+    background-color: #ff3b30;
+    color: #fff;
+  }
+
+  .clear:hover {
+    background-color: #cc2b24;
+  }
+
+  .back {
+    background-color: #8e8e93;
+    color: #fff;
+  }
+
+  .back:hover {
+    background-color: #6e6e70;
+  }
+
+  .zero {
+    grid-column: span 2;
+  }
+
+  button.dot {
+    font-size: 24px;
+  }
+
+  button:focus {
+    outline: none;
+  }
+
+  .back-btn {
+    margin-top: 30px;
+    padding: 10px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .back-btn:hover {
+    background-color: #555;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Calculator</h1>
+<div class="calculator">
+  <input type="text" id="display" readonly>
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button class="back" onclick="backspace()">←</button>
+    <button class="operator" onclick="appendOperator('/')">/</button>
+    <button class="operator" onclick="appendOperator('*')">*</button>
+
+    <button onclick="appendNumber('7')">7</button>
+    <button onclick="appendNumber('8')">8</button>
+    <button onclick="appendNumber('9')">9</button>
+    <button class="operator" onclick="appendOperator('-')">-</button>
+
+    <button onclick="appendNumber('4')">4</button>
+    <button onclick="appendNumber('5')">5</button>
+    <button onclick="appendNumber('6')">6</button>
+    <button class="operator" onclick="appendOperator('+')">+</button>
+
+    <button onclick="appendNumber('1')">1</button>
+    <button onclick="appendNumber('2')">2</button>
+    <button onclick="appendNumber('3')">3</button>
+    <button class="equals" onclick="calculate()">=</button>
+
+    <button class="zero" onclick="appendNumber('0')">0</button>
+    <button class="dot" onclick="appendNumber('.')">.</button>
+  </div>
+</div>
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<script>
+  const display = document.getElementById('display');
+  let expression = '';
+
+  function appendNumber(num) {
+    expression += num;
+    display.value = expression;
+  }
+
+  function appendOperator(op) {
+    if(expression === '') return;
+    expression += op;
+    display.value = expression;
+  }
+
+  function clearDisplay() {
+    expression = '';
+    display.value = '';
+  }
+
+  function backspace() {
+    expression = expression.slice(0, -1);
+    display.value = expression;
+  }
+
+  function calculate() {
+    try {
+      expression = eval(expression).toString();
+      display.value = expression;
+    } catch {
+      display.value = 'Error';
+      expression = '';
+    }
+  }
+
+  function goBack() {
+    window.history.back();
+  }
+</script>
+
+</body>
+</html>

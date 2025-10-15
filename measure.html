@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measuring Calculator</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f0f0f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    color: #333;
+  }
+
+  .converter {
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+  }
+
+  select, input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+
+  button {
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: #fff;
+    margin-top: 15px;
+    width: 100%;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background-color: #0062cc;
+  }
+
+  #result {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .back-btn {
+    margin-top: 25px;
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .back-btn:hover {
+    background-color: #555;
+  }
+</style>
+</head>
+<body>
+
+<h1>Measuring Calculator</h1>
+
+<div class="converter">
+  <input type="number" id="inputValue" placeholder="Enter value" />
+  
+  <select id="unitFrom">
+    <optgroup label="Length">
+      <option value="m">Meter (m)</option>
+      <option value="km">Kilometer (km)</option>
+      <option value="cm">Centimeter (cm)</option>
+      <option value="mm">Millimeter (mm)</option>
+      <option value="in">Inch (in)</option>
+    </optgroup>
+    <optgroup label="Weight">
+      <option value="kg">Kilogram (kg)</option>
+      <option value="g">Gram (g)</option>
+      <option value="lb">Pound (lb)</option>
+    </optgroup>
+    <optgroup label="Volume">
+      <option value="l">Liter (l)</option>
+      <option value="ml">Milliliter (ml)</option>
+    </optgroup>
+  </select>
+
+  <select id="unitTo">
+    <optgroup label="Length">
+      <option value="m">Meter (m)</option>
+      <option value="km">Kilometer (km)</option>
+      <option value="cm">Centimeter (cm)</option>
+      <option value="mm">Millimeter (mm)</option>
+      <option value="in">Inch (in)</option>
+    </optgroup>
+    <optgroup label="Weight">
+      <option value="kg">Kilogram (kg)</option>
+      <option value="g">Gram (g)</option>
+      <option value="lb">Pound (lb)</option>
+    </optgroup>
+    <optgroup label="Volume">
+      <option value="l">Liter (l)</option>
+      <option value="ml">Milliliter (ml)</option>
+    </optgroup>
+  </select>
+
+  <button onclick="convert()">Convert</button>
+  <div id="result"></div>
+</div>
+
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<script>
+function convert() {
+  const value = parseFloat(document.getElementById('inputValue').value);
+  const from = document.getElementById('unitFrom').value;
+  const to = document.getElementById('unitTo').value;
+  let result = 0;
+
+  if(isNaN(value)) {
+    document.getElementById('result').textContent = "Enter a valid number";
+    return;
+  }
+
+  // Length conversions (base: meter)
+  const length = { m: 1, km: 1000, cm: 0.01, mm: 0.001, in: 0.0254 };
+  // Weight conversions (base: kg)
+  const weight = { kg: 1, g: 0.001, lb: 0.453592 };
+  // Volume conversions (base: liter)
+  const volume = { l: 1, ml: 0.001 };
+
+  if(length[from] && length[to]) {
+    result = value * length[from] / length[to];
+  } else if(weight[from] && weight[to]) {
+    result = value * weight[from] / weight[to];
+  } else if(volume[from] && volume[to]) {
+    result = value * volume[from] / volume[to];
+  } else {
+    document.getElementById('result').textContent = "Cannot convert different types";
+    return;
+  }
+
+  document.getElementById('result').textContent = `${value} ${from} = ${result.toFixed(4)} ${to}`;
+}
+
+function goBack() {
+  window.history.back();
+}
+</script>
+
+</body>
+</html>

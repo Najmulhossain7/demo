@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch with Milliseconds</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f0f0f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    color: #333;
+  }
+
+  .stopwatch {
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 350px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+  }
+
+  #timer {
+    font-size: 48px;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    flex: 1 1 30%;
+    padding: 15px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #f2f2f2;
+    transition: background 0.2s;
+  }
+
+  button:hover { background-color: #ddd; }
+
+  .start { background-color: #28a745; color: #fff; }
+  .start:hover { background-color: #218838; }
+
+  .stop { background-color: #dc3545; color: #fff; }
+  .stop:hover { background-color: #c82333; }
+
+  .reset { background-color: #007bff; color: #fff; }
+  .reset:hover { background-color: #0069d9; }
+
+  .back-btn {
+    margin-top: 30px;
+    padding: 10px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .back-btn:hover {
+    background-color: #555;
+  }
+</style>
+</head>
+<body>
+
+<h1>Stopwatch</h1>
+
+<div class="stopwatch">
+  <div id="timer">00:00:00:000</div>
+  <div class="buttons">
+    <button class="start" onclick="startStopwatch()">Start</button>
+    <button class="stop" onclick="stopStopwatch()">Stop</button>
+    <button class="reset" onclick="resetStopwatch()">Reset</button>
+  </div>
+</div>
+
+<!-- Back button -->
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<script>
+let stopwatchInterval;
+let startTime;
+let elapsed = 0; // milliseconds
+
+function updateTimer() {
+  const now = Date.now();
+  const diff = (stopwatchInterval ? now - startTime : 0) + elapsed;
+
+  let totalMilliseconds = diff;
+  let hours = Math.floor(totalMilliseconds / 3600000);
+  totalMilliseconds %= 3600000;
+  let minutes = Math.floor(totalMilliseconds / 60000);
+  totalMilliseconds %= 60000;
+  let seconds = Math.floor(totalMilliseconds / 1000);
+  let milliseconds = totalMilliseconds % 1000;
+
+  document.getElementById('timer').textContent =
+    `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}:${String(milliseconds).padStart(3,'0')}`;
+}
+
+function startStopwatch() {
+  if (!stopwatchInterval) {
+    startTime = Date.now();
+    stopwatchInterval = setInterval(updateTimer, 10);
+  }
+}
+
+function stopStopwatch() {
+  if (stopwatchInterval) {
+    clearInterval(stopwatchInterval);
+    elapsed += Date.now() - startTime;
+    stopwatchInterval = null;
+  }
+}
+
+function resetStopwatch() {
+  stopStopwatch();
+  elapsed = 0;
+  document.getElementById('timer').textContent = '00:00:00:000';
+}
+
+function goBack() {
+  window.history.back();
+}
+
+// Initialize display
+updateTimer();
+</script>
+
+</body>
+</html>

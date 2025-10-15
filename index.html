@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Project Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 40px;
+    }
+    .icon-container {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .icon-box {
+      background: #fff;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .icon-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .icon-box i {
+      font-size: 40px;
+      color: #555;
+    }
+    .icon-box span {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Project Dashboard</h1>
+
+  <div class="icon-container">
+    <div class="icon-box" onclick="location.href='clock.html'">
+      <i class="fa-regular fa-clock"></i>
+      <span>Clock</span>
+    </div>
+    <div class="icon-box" onclick="location.href='calculator.html'">
+      <i class="fa-solid fa-calculator"></i>
+      <span>Calculator</span>
+    </div>
+    <div class="icon-box" onclick="location.href='stopwatch.html'">
+      <i class="fa-solid fa-stopwatch"></i>
+      <span>Stopwatch</span>
+    </div>
+    <div class="icon-box" onclick="location.href='measure.html'">
+      <i class="fa-solid fa-ruler"></i>
+      <span>Measure</span>
+    </div>
+  </div>
+
+</body>
+</html>
